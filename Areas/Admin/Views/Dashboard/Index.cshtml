@@ -1,0 +1,64 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    // Gán mặc định để tránh lỗi null
+    var productCount = ViewBag.ProductCount ?? 0;
+    var orderCount = ViewBag.OrderCount ?? 0;
+    var userCount = ViewBag.UserCount ?? 0;
+    var totalRevenue = ViewBag.TotalRevenue ?? 0M;
+}
+
+<div class="container py-4">
+    <h1 class="mb-4 text-primary"><i class="bi bi-speedometer2"></i> Bảng điều khiển</h1>
+
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary h-100 shadow">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-box-seam"></i> Sản phẩm</h5>
+                    <p class="card-text fs-4">@productCount món</p>
+                </div>
+                <div class="card-footer text-end">
+                    <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="text-white text-decoration-none">Quản lý <i class="bi bi-chevron-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-success h-100 shadow">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-cart-check"></i> Đơn hàng</h5>
+                    <p class="card-text fs-4">@orderCount đơn</p>
+                </div>
+                <div class="card-footer text-end">
+                    <a asp-area="Admin" asp-controller="Order" asp-action="Index" class="text-white text-decoration-none">Xem tất cả <i class="bi bi-chevron-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-warning h-100 shadow">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-people"></i> Người dùng</h5>
+                    <p class="card-text fs-4">@userCount người</p>
+                </div>
+                <div class="card-footer text-end">
+                    <a asp-area="Admin" asp-controller="User" asp-action="Index" class="text-white text-decoration-none">Xem <i class="bi bi-chevron-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-danger h-100 shadow">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-cash-stack"></i> Doanh thu</h5>
+                    <p class="card-text fs-4">@totalRevenue.ToString("C")</p>
+                </div>
+                <div class="card-footer text-end">
+                    <a href="#" class="text-white text-decoration-none">Chi tiết <i class="bi bi-chevron-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

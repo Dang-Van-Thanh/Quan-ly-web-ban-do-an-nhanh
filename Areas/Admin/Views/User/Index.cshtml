@@ -1,0 +1,71 @@
+@model IEnumerable<FastFoodApp.Models.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Quản lý người dùng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4">Danh sách người dùng</h2>
+
+<table class="table table-bordered table-hover align-middle table-striped">
+    <thead class="table-dark text-center">
+        <tr>
+            <th>#</th>
+            <th>Tên đăng nhập</th>
+            <th>Email</th>
+            <th>Họ tên</th>
+            <th>Quyền</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Any())
+        {
+            var index = 1;
+            foreach (var user in Model)
+            {
+                <tr>
+                    <td class="text-center">@index</td>
+                    <td>@user.UserName</td>
+                    <td>@user.Email</td>
+                    <td>@user.FullName</td>
+                    <td class="text-center">
+                        @if (user.Role == "Admin")
+                        {
+                            <span class="badge bg-danger">Admin</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">User</span>
+                        }
+                    </td>
+                    <td class="text-center">
+                        @Html.Raw(user.LockoutEnd != null && user.LockoutEnd > DateTime.Now
+                            ? "<span class='badge bg-warning text-dark'>Đã khóa</span>"
+                            : "<span class='badge bg-success'>Hoạt động</span>")
+                    </td>
+                    <td class="text-center">
+                        <a class="btn btn-sm btn-primary"
+                           asp-area="Admin"
+                           asp-controller="User"
+                           asp-action="Details"
+                           asp-route-id="@user.Id">
+                            <i class="bi bi-eye"></i> Xem
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@user.Id" class="btn btn-sm btn-danger" onclick="return confirm('Xác nhận xóa người dùng này?');">
+                            <i class="bi bi-trash"></i> Xóa
+                        </a>
+                    </td>
+                </tr>
+                index++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center text-muted">Không có người dùng nào.</td>
+            </tr>
+        }
+    </tbody>
+</table>

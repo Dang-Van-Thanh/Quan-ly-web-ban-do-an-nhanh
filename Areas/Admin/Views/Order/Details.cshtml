@@ -1,0 +1,67 @@
+@model FastFoodApp.Models.Order
+
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4">Chi tiết đơn hàng #@Model.Id</h2>
+
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        <strong>Thông tin khách hàng</strong>
+    </div>
+    <div class="card-body">
+        <p><strong>Họ tên:</strong> @Model.CustomerName</p>
+        <p><strong>Email:</strong> @Model.CustomerEmail</p>
+        <p><strong>SĐT:</strong> @Model.CustomerPhone</p>
+        <p><strong>Địa chỉ:</strong> @Model.CustomerAddress</p>
+        <p><strong>Ngày đặt:</strong> @Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</p>
+        <p><strong>Tổng tiền:</strong> @Model.TotalAmount.ToString("C")</p>
+    </div>
+</div>
+
+<h4 class="mb-3">Danh sách sản phẩm</h4>
+<table class="table table-bordered table-striped">
+    <thead class="table-light text-center">
+        <tr>
+            <th>#</th>
+            <th>Sản phẩm</th>
+            <th>Đơn giá</th>
+            <th>Số lượng</th>
+            <th>Thành tiền</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.OrderDetails != null && Model.OrderDetails.Any())
+        {
+            var index = 1;
+            foreach (var item in Model.OrderDetails)
+            {
+                <tr>
+                    <td class="text-center">@index</td>
+                    <td>@item.Product?.Name</td>
+                    <td class="text-end">@item.UnitPrice.ToString("C")</td>
+                    <td class="text-center">@item.Quantity</td>
+                    <td class="text-end">@((item.UnitPrice * item.Quantity).ToString("C"))</td>
+                </tr>
+                index++;
+            }
+
+            <tr class="table-active">
+                <td colspan="4" class="text-end fw-bold">Tổng cộng:</td>
+                <td class="text-end text-primary fw-bold">@Model.TotalAmount.ToString("C")</td>
+            </tr>
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center text-muted">Không có sản phẩm nào.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a class="btn btn-secondary mt-3" asp-action="Index">
+    <i class="bi bi-arrow-left"></i> Quay lại danh sách
+</a>

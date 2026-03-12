@@ -1,0 +1,69 @@
+@model IEnumerable<FastFoodApp.Models.Product>
+
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4">Danh sách sản phẩm</h2>
+
+<a asp-area="Admin" asp-controller="Product" asp-action="Create" class="btn btn-success mb-3">
+    <i class="bi bi-plus-circle"></i> Thêm sản phẩm
+</a>
+
+<table class="table table-bordered table-hover table-striped align-middle">
+    <thead class="table-dark text-center">
+        <tr>
+            <th>#</th>
+            <th>Ảnh</th>
+            <th>Tên</th>
+            <th>Giá</th>
+            <th>Phân loại</th>
+            <th>Hot</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Any())
+        {
+            var index = 1;
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td class="text-center">@index</td>
+                    <td class="text-center">
+                        <img src="@item.ImageUrl" alt="@item.Name" width="50" height="50" />
+                    </td>
+                    <td>@item.Name</td>
+                    <td class="text-end">@item.Price.ToString("C")</td>
+                    <td>@item.Category?.Name</td>
+                    <td class="text-center">
+                        @if (item.IsFeatured)
+                        {
+                            <span class="badge bg-warning text-dark">Nổi bật</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Bình thường</span>
+                        }
+                    </td>
+                    <td class="text-center">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary me-1">
+                            <i class="bi bi-pencil-square"></i> Sửa
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger" onclick="return confirm('Xác nhận xóa?');">
+                            <i class="bi bi-trash"></i> Xóa
+                        </a>
+                    </td>
+                </tr>
+                index++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center text-muted">Không có sản phẩm nào.</td>
+            </tr>
+        }
+    </tbody>
+</table>

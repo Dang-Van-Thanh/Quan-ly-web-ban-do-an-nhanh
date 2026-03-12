@@ -1,0 +1,82 @@
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="container py-5">
+
+    <!-- ✅ Toast ngay phía trên tiêu đề -->
+    <div class="position-relative mb-3">
+        <div id="toastSuccess" class="toast align-items-center text-white bg-success border-0 show" role="alert" style="position: absolute; top: -60px; left: 0; right: 0; margin: auto; max-width: 400px; display: none; z-index: 9999;">
+            <div class="d-flex">
+                <div class="toast-body">
+                    Tin nhắn của bạn đã được gửi thành công!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" onclick="hideToast()" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <h1 class="text-center mb-4">Contact Us</h1>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h3>Our Location</h3>
+            <p><i class="bi bi-geo-alt-fill"></i> 123 Fast Food Street, Food City</p>
+            <p><i class="bi bi-telephone-fill"></i> (123) 456-7890</p>
+            <p><i class="bi bi-envelope-fill"></i> info@fastfoodshop.com</p>
+
+            <h3 class="mt-4">Opening Hours</h3>
+            <ul class="list-unstyled">
+                <li>Monday - Friday: 9AM - 10PM</li>
+                <li>Saturday - Sunday: 10AM - 11PM</li>
+            </ul>
+        </div>
+
+        <div class="col-md-6">
+            <h3>Send Us a Message</h3>
+
+            <form id="contactForm">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Your Name</label>
+                    <input type="text" class="form-control" id="name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control" id="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Script xử lý form và hiện popup -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("contactForm");
+        const toast = document.getElementById("toastSuccess");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // Hiện toast
+            toast.style.display = "block";
+
+            // Tự ẩn sau 3 giây
+            setTimeout(() => {
+                toast.style.display = "none";
+            }, 1500);
+
+            // Reset form
+            form.reset();
+        });
+    });
+
+    function hideToast() {
+        document.getElementById("toastSuccess").style.display = "none";
+    }
+</script>

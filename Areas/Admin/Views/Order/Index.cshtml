@@ -1,0 +1,91 @@
+@model IEnumerable<FastFoodApp.Models.Order>
+
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4">Danh sách đơn hàng</h2>
+
+<table class="table table-bordered table-hover table-striped align-middle">
+    <thead class="table-dark text-center">
+        <tr>
+            <th>STT</th>
+            <th>Mã đơn</th>
+            <th>Khách hàng</th>
+            <th>Ngày đặt</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Any())
+        {
+            var index = 1;
+            foreach (var order in Model)
+            {
+                <tr>
+                    <td class="text-center">@index</td>
+                    <td class="text-center">#@order.Id</td>
+                    <td>
+                        <strong>@order.CustomerName</strong><br />
+                        <small>@order.CustomerEmail</small><br />
+                        <small>@order.CustomerPhone</small>
+                    </td>
+                    <td class="text-center">@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td class="text-end">@order.TotalAmount.ToString("C")</td>
+                    <td class="text-center">
+                        @if (order.IsCompleted)
+                        {
+                            <span class="badge bg-success">Đã hoàn tất</span>
+                        }
+                        else if (order.IsCancelled)
+                        {
+                            <span class="badge bg-warning text-dark">Đã huỷ</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Đang xử lý</span>
+                        }
+                    </td>
+                    <td class="text-center">
+                        <a class="btn btn-sm btn-primary"
+                           asp-area="Admin"
+                           asp-controller="Order"
+                           asp-action="Details"
+                           asp-route-id="@order.Id">
+                            <i class="bi bi-eye"></i> Xem
+                        </a>
+
+                        @if (!order.IsCompleted && !order.IsCancelled)
+                        {
+                            <form asp-area="Admin" asp-controller="Order" asp-action="Complete"
+                                  asp-route-id="@order.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-success"
+                                        onclick="return confirm('Xác nhận hoàn tất đơn hàng này?');">
+                                    <i class="bi bi-check-circle"></i> Hoàn tất
+                                </button>
+                            </form>
+
+                            <form asp-area="Admin" asp-controller="Order" asp-action="Cancel"
+                                  asp-route-id="@order.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-warning"
+                                        onclick="return confirm('Xác nhận huỷ đơn hàng này?');">
+                                    <i class="bi bi-x-circle"></i> Huỷ
+                                </button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+                index++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center text-muted">Không có đơn hàng nào.</td>
+            </tr>
+        }
+    </tbody>
+</table>

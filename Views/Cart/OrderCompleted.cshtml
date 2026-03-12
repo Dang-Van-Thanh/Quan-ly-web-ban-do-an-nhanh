@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-body p-5 text-center">
+                    <div class="mb-4">
+                        <div class="icon-circle bg-success bg-opacity-10 text-success mx-auto mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-check2-circle" viewBox="0 0 16 16">
+                                <path d="M2.5 8a5.5 5.5 0 0 1 8.25-4.764.5.5 0 0 0 .5-.866A6.5 6.5 0 1 0 14.5 8a.5.5 0 0 0-1 0 5.5 5.5 0 1 1-11 0z"/>
+                                <path d="M15.354 3.354a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0l7-7z"/>
+                            </svg>
+                        </div>
+                        <h2 class="fw-bold mb-3">Đặt hàng thành công!</h2>
+                        <p class="text-muted mb-4">Cảm ơn bạn đã mua hàng tại cửa hàng chúng tôi. Đơn hàng của bạn đã được tiếp nhận và đang được xử lý.</p>
+                        
+                        <div class="alert alert-light border mb-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-medium">Mã đơn hàng:</span>
+                                <span class="badge bg-success bg-opacity-10 text-success fs-6">@ViewBag.OrderId</span>
+                            </div>
+                        </div>
+                        
+                        <p class="small text-muted mb-4">Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất để xác nhận đơn hàng.</p>
+                    </div>
+                    
+                    <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-primary px-4 py-2">
+                            <i class="bi bi-house-door me-2"></i>Về trang chủ
+                        </a>
+                        <a asp-controller="Order" asp-action="Details" asp-route-id="@ViewBag.OrderId" class="btn btn-outline-secondary px-4 py-2">
+                            <i class="bi bi-receipt me-2"></i>Xem chi tiết đơn hàng
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <p class="text-muted small">Cần hỗ trợ? <a href="#" class="text-decoration-none">Liên hệ chúng tôi</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .icon-circle {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .card {
+        transition: transform 0.3s ease;
+    }
+    
+    .card:hover {
+        transform: translateY(-5px);
+    }
+</style>

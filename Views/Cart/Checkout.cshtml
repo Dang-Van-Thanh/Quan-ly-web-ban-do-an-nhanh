@@ -1,0 +1,115 @@
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h1 class="h4 mb-0">Thanh toán đơn hàng</h1>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Checkout" method="post" novalidate>
+                        <div class="mb-3">
+                            <label for="CustomerName" class="form-label">Họ và tên</label>
+                            <input type="text" class="form-control" id="CustomerName" name="CustomerName" placeholder="Nhập họ và tên" required>
+                            <div class="invalid-feedback">Vui lòng nhập họ tên của bạn</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="CustomerEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="CustomerEmail" name="CustomerEmail" placeholder="Nhập địa chỉ email" required>
+                            <div class="invalid-feedback">Vui lòng nhập địa chỉ email</div>
+                        </div>
+                                                
+                        <div class="mb-3">
+                            <label for="CustomerAddress" class="form-label">Địa chỉ</label>
+                            <input type="text" class="form-control" id="CustomerAddress" name="CustomerAddress" placeholder="Nhập địa chỉ giao hàng" required>
+                            <div class="invalid-feedback">Vui lòng nhập địa chỉ giao hàng</div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="CustomerPhone" class="form-label">Số điện thoại</label>
+                            <input type="tel" class="form-control" id="CustomerPhone" name="CustomerPhone" placeholder="Nhập số điện thoại" required>
+                            <div class="invalid-feedback">Vui lòng nhập số điện thoại liên lạc</div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-credit-card me-2"></i> Xác nhận thanh toán
+                            </button>
+                        </div>
+                    </form>
+
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success mt-3">
+                            @TempData["SuccessMessage"]
+                        </div>
+                    }
+                </div>
+                <div class="card-footer bg-light">
+                    <small class="text-muted">Thông tin của bạn sẽ được bảo mật</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+    .card {
+        border-radius: 10px;
+        overflow: hidden;
+        border: none;
+    }
+    .form-control {
+        padding: 12px 15px;
+        border-radius: 8px;
+        border: 1px solid #ced4da;
+    }
+    .form-control:focus {
+        border-color: #86b7fe;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+    .btn-primary {
+        background-color: #0d6efd;
+        border: none;
+        padding: 12px;
+        font-weight: 500;
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+    .btn-primary:hover {
+        background-color: #0b5ed7;
+        transform: translateY(-2px);
+    }
+    .invalid-feedback {
+        display: none;
+        font-size: 0.875em;
+    }
+    .was-validated .form-control:invalid ~ .invalid-feedback {
+        display: block;
+    }
+</style>
+
+<script>
+    // Client-side validation
+    (function () {
+        'use strict';
+
+        const form = document.querySelector('form');
+
+        form.addEventListener('submit', function (event) {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+
+            form.classList.add('was-validated');
+        }, false);
+    })();
+</script>

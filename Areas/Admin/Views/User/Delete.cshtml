@@ -1,0 +1,122 @@
+@model FastFoodApp.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Xóa người dùng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container py-4">
+    <div class="card border-danger shadow-lg">
+        <div class="card-header bg-danger text-white py-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <h3 class="mb-0">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>Xóa người dùng
+                </h3>
+                <span class="badge bg-light text-danger fs-6">Hành động nguy hiểm</span>
+            </div>
+        </div>
+        
+        <div class="card-body">
+            <div class="alert alert-danger d-flex align-items-center" role="alert">
+                <i class="bi bi-exclamation-octagon-fill me-2 fs-4"></i>
+                <div>
+                    <h4 class="alert-heading mb-1">Bạn có chắc chắn muốn xóa người dùng này?</h4>
+                    <p class="mb-0">Thao tác này sẽ xóa vĩnh viễn tất cả dữ liệu liên quan đến tài khoản.</p>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">Thông tin cơ bản</h5>
+                        </div>
+                        <div class="card-body">
+                            <dl class="row mb-0">
+                                <dt class="col-sm-5 fw-normal text-muted">Tên đăng nhập:</dt>
+                                <dd class="col-sm-7 fw-bold">@Model.UserName</dd>
+
+                                <dt class="col-sm-5 fw-normal text-muted">Email:</dt>
+                                <dd class="col-sm-7">
+                                    <a href="mailto:@Model.Email" class="text-decoration-none">@Model.Email</a>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">Thông tin bổ sung</h5>
+                        </div>
+                        <div class="card-body">
+                            <dl class="row mb-0">
+                                <dt class="col-sm-5 fw-normal text-muted">Số điện thoại:</dt>
+                                <dd class="col-sm-7">
+                                    @if (!string.IsNullOrEmpty(Model.PhoneNumber))
+                                    {
+                                        <a href="tel:@Model.PhoneNumber" class="text-decoration-none">@Model.PhoneNumber</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Chưa cập nhật</span>
+                                    }
+                                </dd>
+
+                                <dt class="col-sm-5 fw-normal text-muted">Vai trò:</dt>
+                                <dd class="col-sm-7">
+                                    <span class="badge bg-primary">@Model.Role</span>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-warning border-warning">
+                <div class="d-flex">
+                    <i class="bi bi-exclamation-triangle-fill text-warning me-3 fs-4"></i>
+                    <div>
+                        <h5 class="alert-heading">Cảnh báo quan trọng!</h5>
+                        <ul class="mb-1">
+                            <li>Không thể khôi phục tài khoản sau khi xóa</li>
+                            <li>Tất cả dữ liệu liên quan sẽ bị mất vĩnh viễn</li>
+                            <li>Hành động này có thể ảnh hưởng đến hệ thống</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <form asp-area="Admin" asp-controller="User" asp-action="Delete" method="post" class="mt-4">
+                <input type="hidden" asp-for="Id" />
+                
+                <div class="d-flex justify-content-between">
+                    <a asp-area="Admin" asp-controller="User" asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left-circle me-2"></i>Quay lại danh sách
+                    </a>
+                    
+                    <button type="submit" class="btn btn-danger px-4" onclick="return confirm('Bạn CHẮC CHẮN muốn xóa người dùng này?');">
+                        <i class="bi bi-trash3-fill me-2"></i>Xác nhận xóa
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 0.5rem;
+        overflow: hidden;
+    }
+    .card-header {
+        border-bottom: none;
+    }
+    dt {
+        font-weight: 500;
+    }
+    .alert {
+        border-left: 4px solid;
+    }
+</style>

@@ -1,0 +1,148 @@
+@model FastFoodApp.Models.Order
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+                <!-- Header -->
+                <div class="card-header bg-primary text-white py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2 class="h5 mb-0">
+                            <i class="bi bi-receipt me-2"></i>Chi tiết đơn hàng #@Model.Id
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="card-body p-4">
+                    <!-- Customer Info -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary">
+                                        <i class="bi bi-person-circle me-2"></i>Thông tin khách hàng
+                                    </h5>
+                                    <hr class="my-2">
+                                    <p class="mb-1"><strong>Tên KH:</strong> @Model.CustomerName</p>
+                                    <p class="mb-1"><strong>SĐT:</strong> @Model.CustomerPhone</p>
+                                    <p class="mb-0"><strong>Địa chỉ:</strong> @Model.CustomerAddress</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary">
+                                        <i class="bi bi-calendar-event me-2"></i>Thông tin đơn hàng
+                                    </h5>
+                                    <hr class="my-2">
+                                    <p class="mb-1"><strong>Ngày đặt:</strong> @Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</p>
+                                    <p class="mb-1"><strong>Hình thức:</strong> Giao hàng</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Items -->
+                    <div class="table-responsive mb-4">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th width="45%">Sản phẩm</th>
+                                    <th class="text-end">Đơn giá</th>
+                                    <th class="text-center">Số lượng</th>
+                                    <th class="text-end">Thành tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.OrderDetails)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="@item.Product.ImageUrl" alt="@item.Product.Name" 
+                                                     class="rounded me-3" width="60" height="60" style="object-fit: cover">
+                                                <div>
+                                                    <h6 class="mb-0">@item.Product.Name</h6>
+                                                    <small class="text-muted">@item.Product.Description</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="text-end">@item.UnitPrice.ToString("C")</td>
+                                        <td class="text-center">@item.Quantity</td>
+                                        <td class="text-end fw-bold">@((item.Quantity * item.UnitPrice).ToString("C"))</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="row justify-content-end">
+                        <div class="col-md-5">
+                            <div class="table-responsive">
+                                <table class="table table-bordered bg-light">
+                                    <tbody>
+                                        <tr>
+                                            <th>Tạm tính:</th>
+                                            <td class="text-end">@((Model.TotalAmount * 0.9m).ToString("C"))</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Phí vận chuyển:</th>
+                                            <td class="text-end">@((Model.TotalAmount * 0.1m).ToString("C"))</td>
+                                        </tr>
+                                        <tr class="table-active">
+                                            <th>Tổng cộng:</th>
+                                            <td class="text-end fw-bold text-primary fs-5">@Model.TotalAmount.ToString("C")</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="card-footer bg-light py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a asp-controller="Order" asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-list-check me-2"></i>Danh sách đơn hàng của bạn
+                        </a>
+                        <div>
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-light me-2">
+                                <i class="bi bi-house-door me-2"></i>Về trang chủ
+                            </a>
+                            <a href="#" class="btn btn-primary">
+                                <i class="bi bi-headset me-2"></i>Hỗ trợ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: transform 0.2s ease;
+    }
+    
+    .card:hover {
+        transform: translateY(-2px);
+    }
+    
+    .table-hover tbody tr:hover {
+        background-color: rgba(13, 110, 253, 0.05);
+    }
+    
+    .table thead th {
+        border-bottom: 2px solid #dee2e6;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+    }
+</style>

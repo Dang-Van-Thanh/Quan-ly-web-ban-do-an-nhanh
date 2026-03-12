@@ -1,0 +1,139 @@
+wwwroot\css\site.css
+wwwroot\favicon.ico
+wwwroot\images\backgr.jpg
+wwwroot\images\coca.jpg
+wwwroot\images\dau.jpg
+wwwroot\images\fanta.jpg
+wwwroot\images\ham1.jpg
+wwwroot\images\ham2.jpg
+wwwroot\images\ham3.jpg
+wwwroot\images\nhahang.jpg
+wwwroot\images\pizza1.jpg
+wwwroot\images\pizza2.jpg
+wwwroot\images\pizza3.jpg
+wwwroot\images\socola.jpg
+wwwroot\images\sprite.jpg
+wwwroot\images\vani.jpg
+wwwroot\js\site.js
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
+wwwroot\lib\bootstrap\LICENSE
+wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.js
+wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.min.js
+wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
+wwwroot\lib\jquery-validation\dist\additional-methods.js
+wwwroot\lib\jquery-validation\dist\additional-methods.min.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
+wwwroot\lib\jquery-validation\LICENSE.md
+wwwroot\lib\jquery\dist\jquery.js
+wwwroot\lib\jquery\dist\jquery.min.js
+wwwroot\lib\jquery\dist\jquery.min.map
+wwwroot\lib\jquery\dist\jquery.slim.js
+wwwroot\lib\jquery\dist\jquery.slim.min.js
+wwwroot\lib\jquery\dist\jquery.slim.min.map
+wwwroot\lib\jquery\LICENSE.txt
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\css\site.css
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\favicon.ico
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\js\site.js
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap.css
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\js\bootstrap.js
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.js
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.min.js
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\jquery-validation\dist\additional-methods.js
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\jquery-validation\dist\additional-methods.min.js
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\jquery-validation\dist\jquery.validate.js
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\jquery-validation\LICENSE.md
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\jquery\dist\jquery.js
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\jquery\dist\jquery.min.js
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\jquery\dist\jquery.min.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\jquery\dist\jquery.slim.js
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\jquery\dist\jquery.slim.min.js
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\jquery\dist\jquery.slim.min.map
+E:\DangVanThanh\CNTT_II_ki_ 2\Back_End\BE_VSC\FastFoodApp\wwwroot\lib\jquery\LICENSE.txt

@@ -1,0 +1,146 @@
+@model FastFoodApp.Models.Cart
+@{
+    ViewData["Title"] = "Your Shopping Cart";
+}
+
+<div class="container py-5">
+    <h1 class="mb-4">Your Cart</h1>
+    
+    @if (Model.Items.Any())
+    {
+        <div class="table-responsive">
+            <table class="table">
+                <thead class="table-light">
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="@item.ImageUrl" alt="@item.Name" style="width: 80px; height: 80px; object-fit: cover;" class="me-3 rounded">
+                                    <div>
+                                        <h5 class="mb-0">@item.Name</h5>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>$@item.UnitPrice.ToString("0.00")</td>
+                            <td>
+                                <div class="input-group" style="width: 120px;">
+                                    <button class="btn btn-outline-secondary update-quantity" data-id="@item.ProductId" data-action="decrease">-</button>
+                                    <input type="number" class="form-control text-center quantity-input" value="@item.Quantity" min="1" data-id="@item.ProductId">
+                                    <button class="btn btn-outline-secondary update-quantity" data-id="@item.ProductId" data-action="increase">+</button>
+                                </div>
+                            </td>
+                            <td>$@item.Subtotal.ToString("0.00")</td>
+                            <td>
+                                <button class="btn btn-danger remove-item" data-id="@item.ProductId">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-end"><strong>Total:</strong></td>
+                        <td colspan="2"><strong>$@Model.Total.ToString("0.00")</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a asp-controller="Home" asp-action="Menu" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-left"></i> Continue Shopping
+            </a>
+            <a asp-controller="Cart" asp-action="Checkout" class="btn btn-primary">
+                Proceed to Checkout <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-cart-x" style="font-size: 3rem; color: #6c757d;"></i>
+            <h3 class="mt-3">Your cart is empty</h3>
+            <p class="text-muted">Start adding some delicious items from our menu!</p>
+            <a asp-controller="Home" asp-action="Menu" class="btn btn-primary mt-3">
+                <i class="bi bi-menu-up"></i> Browse Menu
+            </a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Update quantity
+            $('.update-quantity').click(function() {
+                const productId = $(this).data('id');
+                const action = $(this).data('action');
+                const input = $(this).siblings('.quantity-input');
+                let quantity = parseInt(input.val());
+
+                if (action === 'increase') {
+                    quantity++;
+                } else if (action === 'decrease' && quantity > 1) {
+                    quantity--;
+                }
+
+                input.val(quantity);
+                updateCartItem(productId, quantity);
+            });
+
+            // Manual quantity input change
+            $('.quantity-input').change(function() {
+                const productId = $(this).data('id');
+                const quantity = parseInt($(this).val());
+                
+                if (quantity < 1) {
+                    $(this).val(1);
+                    return;
+                }
+
+                updateCartItem(productId, quantity);
+            });
+
+            // Remove item
+            $('.remove-item').click(function() {
+                if (confirm('Are you sure you want to remove this item from your cart?')) {
+                    const productId = $(this).data('id');
+                    
+                    $.post('/Cart/RemoveFromCart', { productId: productId }, function() {
+                        location.reload();
+                    });
+                }
+            });
+
+            function updateCartItem(productId, quantity) {
+                $.post('/Cart/UpdateCartItem', { 
+                    productId: productId, 
+                    quantity: quantity 
+                }, function() {
+                    updateCartCount();
+                    // Refresh only if needed
+                    if (window.location.pathname === '/Cart/Index') {
+                        location.reload();
+                    }
+                });
+            }
+
+            function updateCartCount() {
+                $.get('/Cart/GetCartCount', function(count) {
+                    $('.cart-count').text(count);
+                });
+            }
+        });
+    </script>
+}

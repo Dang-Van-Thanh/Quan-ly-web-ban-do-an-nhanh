@@ -1,0 +1,139 @@
+@model FastFoodApp.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="card-title text-center mb-0">Đăng ký tài khoản</h2>
+                </div>
+                <div class="card-body p-4">
+                    <form id="registerForm" asp-action="Register" method="post">
+                        <div class="mb-3">
+                            <label asp-for="UserName" class="form-label">Tên đăng nhập</i></label>
+                            <input asp-for="UserName" class="form-control" placeholder="Nhập tên đăng nhập">
+                            <span asp-validation-for="UserName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="FullName" class="form-label">Họ và tên</label>
+                            <input asp-for="FullName" class="form-control" placeholder="Nhập họ và tên">
+                            <span asp-validation-for="FullName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PhoneNumber" class="form-label">Số điện thoại</label>
+                            <input asp-for="PhoneNumber" class="form-control" placeholder="Nhập số điện thoại">
+                            <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label">Email</label>
+                            <input asp-for="Email" class="form-control" placeholder="Nhập email">
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Mật khẩu</label>
+                            <input type="password" name="password" id="password" class="form-control" placeholder="Nhập mật khẩu">
+                            <div class="form-text">Mật khẩu ít nhất 6 ký tự</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="confirmPassword" class="form-label">Nhập lại mật khẩu</label>
+                            <input type="password" name="confirmPassword" id="confirmPassword" class="form-control" placeholder="Nhập lại mật khẩu">
+                            <span id="passwordError" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Đăng ký</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal thông báo thành công -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">Thành công</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="bi bi-check-circle-fill text-success fs-1"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5>Đăng ký thành công!</h5>
+                        <p class="mb-0">Tài khoản của bạn đã được tạo. Bạn có thể đăng nhập ngay bây giờ.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const registerForm = document.getElementById('registerForm');
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const passwordError = document.getElementById('passwordError');
+            const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+            
+            // Kiểm tra mật khẩu trùng khớp
+            confirmPasswordInput.addEventListener('input', function() {
+                if (passwordInput.value !== confirmPasswordInput.value) {
+                    passwordError.textContent = 'Mật khẩu không khớp!';
+                } else {
+                    passwordError.textContent = '';
+                }
+            });
+            
+            registerForm.addEventListener('submit', function(e) {
+                // Reset thông báo lỗi
+                passwordError.textContent = '';
+                
+                // Kiểm tra mật khẩu trống
+                if (!passwordInput.value.trim()) {
+                    passwordError.textContent = 'Vui lòng nhập mật khẩu';
+                    e.preventDefault();
+                    return;
+                }
+                
+                // Kiểm tra độ dài mật khẩu
+                if (passwordInput.value.length < 6) {
+                    passwordError.textContent = 'Mật khẩu phải có ít nhất 6 ký tự';
+                    e.preventDefault();
+                    return;
+                }
+                
+                // Kiểm tra mật khẩu khớp
+                if (passwordInput.value !== confirmPasswordInput.value) {
+                    passwordError.textContent = 'Mật khẩu không khớp!';
+                    e.preventDefault();
+                    return;
+                }
+            });
+            
+            // Hiển thị modal thành công nếu đăng ký thành công
+            const registrationSuccess = '@TempData["RegistrationSuccess"]';
+            if (registrationSuccess === 'true') {
+                successModal.show();
+            }
+        });
+    </script>
+}
